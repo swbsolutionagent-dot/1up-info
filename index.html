@@ -16,6 +16,7 @@ footer{font-size:13px;color:#555;border-top:1px solid #ddd;padding:16px 0 40px}
 <header><div class="wrap"><h1>1UP <span>NIGHTLIFE</span></h1><p id="prod">Pre-Roll | Product Information</p></div></header>
 <main class="wrap">
 <section id="coaTop"><h2>Lab results (COA)</h2><p id="coaMsg" style="margin:0">Looking for the lab report...</p></section>
+<section id="coaLib" style="display:none"><h2>All lab results</h2><input id="coaQ" placeholder="Search by name or batch" style="width:100%;padding:10px;font-size:16px;border:2px solid #14091f;border-radius:8px;margin-bottom:8px"><div id="coaItems"></div></section>
 <section><h2>Safety</h2><div class="warn">For use only by adults 21 and older. Keep out of reach of children. Do not drive a motor vehicle or operate machinery while under the influence of cannabis. BE CAUTIOUS. Cannabinoid edibles can take up to two hours or more to take effect.</div>
 <p><strong>Poison Control:</strong> <a href="tel:18002221222">1-800-222-1222</a></p></section>
 <section><h2>This batch</h2><dl>
@@ -84,4 +85,7 @@ const show2=(href,label)=>{msg.innerHTML='';const a=document.createElement('a');
 if(base.coa){show2(base.coa);return}
 const base0=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');
 (async()=>{for(const k of [...new Set(keys)].filter(Boolean)){for(const e of ['.pdf','.jpg','.png']){try{const r=await fetch(base0+'coa/'+k+e,{method:'HEAD',cache:'no-store'});if(r.ok){show2(base0+'coa/'+k+e);return}}catch(x){}}}msg.innerHTML='<span class="ph">The lab report for this package has not been added yet.</span>'})()})();
+
+// v5: COA library. coa/library.json = [{"t":"Title","u":"link or coa/file.pdf"}]
+(async()=>{try{const b0=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');const r=await fetch(b0+'coa/library.json?_='+Date.now());if(!r.ok)return;const L=await r.json();if(!Array.isArray(L)||!L.length)return;const box=document.getElementById('coaItems');const draw=q=>{box.innerHTML='';L.filter(x=>!q||(x.t||'').toLowerCase().includes(q)).forEach(x=>{const u=/^https:\/\//i.test(x.u)?x.u:(/^coa\/[^:]+$/.test(x.u)?b0+x.u:'');if(!u)return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=x.t||u;a.style.cssText='display:block;padding:12px 14px;border:1px solid #ccc;border-radius:8px;margin:6px 0;text-decoration:none;color:#14091f;font-weight:700';box.appendChild(a)})};draw('');document.getElementById('coaLib').style.display='';document.getElementById('coaQ').oninput=e=>draw(e.target.value.toLowerCase());const m=document.getElementById('coaMsg');if(m&&m.querySelector('.ph'))m.innerHTML='Pick your product below.'}catch(e){}})();
 </script></body></html>
