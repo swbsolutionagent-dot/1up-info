@@ -66,6 +66,8 @@ set('strain',d.product||d.strain);set('thc',d.thc,'%');set('cbd',d.cbd,'%');set(
 function csv(s){const R=[];let r=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c=='"'&&s[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&s[i+1]=='\n')i++;r.push(f);R.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
 const digits=s=>(s||'').replace(/\s/g,'');
 const SK={k:'kind',s:'strain',a:'thca',d:'cbda',b:'batch',h:'harvest',p:'pesticides',v:'solvents',i:'inf',c:'coa'};const base={};for(const[k,v]of p)base[SK[k]||k]=v;
+if(base.coa&&/^[0-9a-f-]{36}$/i.test(base.coa))base.coa='https://share.confidentlims.com/samples/public/share/'+base.coa.toLowerCase();
+if(base.coa&&!/^https:\/\//i.test(base.coa))delete base.coa;
 show(base);
 const st=document.getElementById('status');
 if(!SHEET_CSV.startsWith('http')){st.textContent=''}
