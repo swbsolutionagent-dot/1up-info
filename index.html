@@ -92,9 +92,9 @@ const base0=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');
 
 // v7: header from label (brand lookup for printed QRs), flower/pre-roll info rows filled.
 (function(){try{const nz=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');const k=KIND[base.kind]?base.kind:'pr';const prod=base.producer||'';const tt=digits(base.tt||'');
-const RR=['9939332555635902','9620985023202451','9838370540353789','9502793479971498','9840242857150156','0055646867457889','2775670026683163','8498463069751652'];
+const RR=['9939332555635902','9620985023202451','9838370540353789','9502793479971498','9840242857150156','2775670026683163','8498463069751652'];
 let brand=base.brand||'';let kind=KIND[k];
-if(!brand){if(prod&&nz(prod).includes('madhattergrow')&&RR.includes(tt)){brand='RICHY RICH';kind='Pre-Roll'}else if(!prod&&tt==='0055646867457889'){brand='Berna-Leño';kind='Pre-Roll'}}
+if(!brand){if(prod&&nz(prod).includes('madhattergrow')&&RR.includes(tt)){brand='RICHY RICH';kind='Pre-Roll'}else if(tt==='0055646867457889'){brand='Berna-Leño';kind='Pre-Roll'}}
 const h=document.querySelector('header h1');const pdd=document.getElementById('f-producer');const pn=(pdd&&pdd.textContent)||prod;
 if(h)h.textContent=brand||'Product Information';const n=base.product||base.strain;document.getElementById('prod').textContent=(n?n+' ':'')+kind+' | '+(brand?'Product Information | ':'')+'By '+pn;document.title=(brand?brand+' - ':'')+(n||'Product')+' '+kind;
 if(k==='ed')return;
