@@ -1,0 +1,6 @@
+How to add a COA (no label change, no reprint; the QR already points here)
+1. Open coas.json on GitHub (repo swbsolutionagent-dot/1up-info) and click the pencil (Edit).
+2. Copy one existing line, paste it above the closing ] and put a comma after the line before it.
+3. Change id, lab, sample, link (the lab share URL), date, THC/CBD numbers, pesticides, microbials, producer.
+4. Optional: list strains, e.g. "strains":["Apple Pie"], to show that COA first on that product's page.
+5. Click Commit changes. Pages update in about 1 minute. Or use add-coa.html to build the line for you.

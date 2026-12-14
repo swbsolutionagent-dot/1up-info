@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add a COA line</title>
+<style>body{font-family:system-ui,Arial;max-width:640px;margin:20px auto;padding:0 12px}label{display:block;margin-top:8px;font-weight:700}input{width:100%;padding:8px;font-size:15px}textarea{width:100%;height:120px;font-size:13px}button{margin-top:12px;padding:12px 16px;font-size:16px}</style></head><body>
+<h1>Add a COA line</h1><p>Fill in from the COA, click Make line, then paste the line into coas.json on GitHub (above the closing ], with a comma after the line before it).</p>
+<div id="f"></div><button onclick="mk()">Make line</button> <button onclick="navigator.clipboard.writeText(document.getElementById('o').value)">Copy</button>
+<textarea id="o" readonly></textarea>
+<p><a href="https://github.com/swbsolutionagent-dot/1up-info/edit/main/coas.json" target="_blank" rel="noopener">Open coas.json on GitHub</a></p>
+<script>
+const F=[['id','COA-D'],['lab','Scissortail Laboratory, LLC - ABQ'],['sample',''],['link','https://share.confidentlims.com/samples/public/share/...'],['date','YYYY-MM-DD'],['thca',''],['d9',''],['thc_total',''],['cbda',''],['cbd_total',''],['pesticides','15 of 15 below LOQ'],['microbials','See COA'],['producer','Mad Hatter Grow, LLC'],['strains','optional, comma separated']];
+const N=['thca','d9','thc_total','cbda','cbd_total'];
+document.getElementById('f').innerHTML=F.map(([k,v])=>`<label>${k}</label><input id="i_${k}" placeholder="${v}" value="${['lab','producer'].includes(k)?v:''}">`).join('');
+function mk(){const o={};F.forEach(([k])=>{let v=document.getElementById('i_'+k).value.trim();if(k==='strains')v=v?v.split(',').map(s=>s.trim()).filter(Boolean):[];else if(N.includes(k))v=v===''?null:Number(v);o[k]=v});document.getElementById('o').value=JSON.stringify(o)}
+</script></body></html>

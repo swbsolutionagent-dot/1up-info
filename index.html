@@ -89,4 +89,21 @@ const base0=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');
 
 // v5: COA library. coa/library.json = [{"t":"Title","u":"link or coa/file.pdf"}]
 (async()=>{try{const b0=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');const r=await fetch(b0+'coa/library.json?_='+Date.now());if(!r.ok)return;const L=await r.json();if(!Array.isArray(L)||!L.length)return;const box=document.getElementById('coaItems');const draw=q=>{box.innerHTML='';L.filter(x=>!q||(x.t||'').toLowerCase().includes(q)).forEach(x=>{const u=/^https:\/\//i.test(x.u)?x.u:(/^coa\/[^:]+$/.test(x.u)?b0+x.u:'');if(!u)return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=x.t||u;a.style.cssText='display:block;padding:12px 14px;border:1px solid #ccc;border-radius:8px;margin:6px 0;text-decoration:none;color:#14091f;font-weight:700';box.appendChild(a)})};draw('');document.getElementById('coaLib').style.display='';document.body.classList.add('hasLib');document.getElementById('coaQ').oninput=e=>draw(e.target.value.toLowerCase());const m=document.getElementById('coaMsg');if(m&&m.querySelector('.ph'))m.innerHTML='Pick your product below.'}catch(e){}})();
+
+// v6: COA data store. coas.json lists every COA. Shown for the producer on every product page when the label has no c= link.
+(async()=>{try{const p=new URLSearchParams(location.hash.slice(1));const c=p.get('c')||p.get('coa')||'';if(/^https:\/\//i.test(c)||/^[0-9a-f-]{36}$/i.test(c))return;
+const b0=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');const r=await fetch(b0+'coas.json?_='+Date.now());if(!r.ok)return;const L=await r.json();if(!Array.isArray(L))return;
+const n=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/llc$/,'');const pd=document.getElementById('f-producer');const prod=n(p.get('producer')||(pd&&pd.textContent)||'Mad Hatter Grow, LLC');
+const st=n(p.get('strain'));const lot=n(p.get('batch')||p.get('lot')||'');
+let M=L.filter(x=>x&&/^https:\/\//i.test(x.link)&&n(x.producer)===prod);if(!M.length)return;
+const hit=x=>(x.strains||[]).some(s=>n(s)&&(n(s)===st||(lot&&n(s)===lot)));M=M.filter(hit).concat(M.filter(x=>!hit(x)));
+const sec=document.createElement('section');sec.id='coaStore';const h=document.createElement('h2');h.textContent="Lab results for this producer's batches";sec.appendChild(h);
+const f=v=>(v===0||v)?v+'%':'-';
+M.forEach(x=>{const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent='Open '+x.id+' - '+(x.lab||'Lab')+', sample '+(x.sample||'');a.style.cssText='display:block;text-align:center;background:#14091f;color:#fff;padding:14px;border-radius:10px;font-weight:800;text-decoration:none;font-size:17px;border-bottom:5px solid #a8e41e;margin-top:10px';sec.appendChild(a);
+const d=document.createElement('p');d.style.cssText='margin:6px 2px 4px;font-size:14px;line-height:1.4';d.textContent=(hit(x)?'Listed for this product. ':'')+'Tested '+(x.date||'-')+' | THCA '+f(x.thca)+' | D9-THC '+f(x.d9)+' | Total THC '+f(x.thc_total)+' | CBDA '+f(x.cbda)+' | Total CBD '+f(x.cbd_total)+' | Pesticides: '+(x.pesticides||'see COA')+' | Microbials: '+(x.microbials||'see COA');sec.appendChild(d)});
+const top=document.getElementById('coaTop');top.parentNode.insertBefore(sec,top.nextSibling);
+const lib=document.getElementById('coaLib');if(lib)lib.style.display='none';
+const fix=()=>{const m=document.getElementById('coaMsg');if(m&&(m.querySelector('.ph')||top.classList.contains('nf')||/^Pick your product/.test(m.textContent))){m.textContent='See the lab results below.';top.classList.remove('nf')}if(lib)lib.style.display='none'};fix();setTimeout(fix,1500);setTimeout(fix,4000);
+const fc=document.getElementById('f-coa');if(fc&&!fc.querySelector('a[href*="/coa/"]')){fc.textContent='';M.forEach((x,i)=>{const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener';a.textContent=x.id+' ('+(x.sample||'')+')';if(i)fc.appendChild(document.createTextNode(' | '));fc.appendChild(a)})}
+}catch(e){}})();
 </script></body></html>
